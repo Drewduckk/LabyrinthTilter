@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">LabyrinthTilter</string>
+    <string name="title_activity_main">LabyrinthTilter</string>
+    <string name="package_name">ch.uk335.labyrinthtilter</string>
+    <string name="custom_url_scheme">ch.uk335.labyrinthtilter</string>
+</resources>
