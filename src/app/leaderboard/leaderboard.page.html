@@ -1,0 +1,28 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Rangliste</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-accordion-group>
+    @for (group of groups(); track group.name) {
+    <ion-accordion [value]="group.name">
+      <ion-item slot="header">
+        <ion-label>
+          <h2>{{ group.name }}</h2>
+          <p>{{ group.difficulty }}</p>
+        </ion-label>
+      </ion-item>
+      <ion-list slot="content">
+        @for (stage of group.stages; track stage.number) {
+        <ion-item>
+          <ion-label>Stage {{ stage.number }}</ion-label>
+          <ion-label slot="end">{{ stage.time }}</ion-label>
+        </ion-item>
+        }
+      </ion-list>
+    </ion-accordion>
+    }
+  </ion-accordion-group>
+</ion-content>

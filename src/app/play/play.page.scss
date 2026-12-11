@@ -1,0 +1,35 @@
+﻿.board {
+  margin: 16px 0;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  border: 1px solid #ccc;
+  background: #f7f7f7;
+}
+
+.controls {
+  max-width: 260px;
+  margin: 8px 0;
+
+  ion-button {
+    touch-action: none;
+  }
+}
+
+.middle {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+
+  ion-button {
+    flex: 1;
+  }
+}
+
+.hint {
+  color: #666;
+  font-size: 14px;
+}

@@ -1,5 +1,7 @@
 {
-  "name": "labyrinthTilter",
-  "integrations": {},
+  "name": "LabyrinthTilter",
+  "integrations": {
+    "capacitor": {}
+  },
   "type": "angular-standalone"
 }

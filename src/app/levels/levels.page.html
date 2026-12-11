@@ -1,0 +1,27 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Levels</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  @for (group of groups(); track group.name) {
+  <div class="level-block">
+    <ion-list>
+      <ion-item lines="none">
+        <ion-label>
+          <h2>{{ group.name }}</h2>
+          <p>{{ group.difficulty }}</p>
+        </ion-label>
+      </ion-item>
+    </ion-list>
+    <div class="stages">
+      @for (stage of group.levels; track stage.id) {
+      <ion-button fill="outline" class="stage-button" [routerLink]="['/play', stage.id]"
+        >{{ stageNumber(stage) }}</ion-button
+      >
+      }
+    </div>
+  </div>
+  }
+</ion-content>

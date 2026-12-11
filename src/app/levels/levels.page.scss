@@ -1,0 +1,30 @@
+.level-block + .level-block {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ion-color-step-150, #d7d8da);
+}
+
+.stages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+
+// Small square with a blue border and a blue number on white.
+.stage-button {
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  --padding-start: 0;
+  --padding-end: 0;
+  --border-radius: 4px;
+  --background: #ffffff;
+  --background-hover: #ffffff;
+  --background-activated: #ffffff;
+  --color: var(--ion-color-primary);
+  --border-color: var(--ion-color-primary);
+  --border-width: 1px;
+  --border-style: solid;
+  --box-shadow: none;
+}

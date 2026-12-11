@@ -1,0 +1,59 @@
+﻿<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/levels"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ level()?.name ?? 'Spiel' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  @if (state() === 'loading') {
+  <p>Laden...</p>
+  } @else if (state() === 'error') {
+  <p>Dieses Level konnte nicht geladen werden.</p>
+  } @else {
+  <p>Zeit: {{ formatTime(elapsed()) }}</p>
+  @if (bestTime() !== null) {
+  <p>Rekord: {{ formatTime(bestTime() ?? 0) }}</p>
+  } }
+
+  <div class="board" [hidden]="state() === 'loading' || state() === 'error'">
+    <canvas #gameCanvas></canvas>
+  </div>
+
+  @if (state() === 'ready') {
+  <ion-button expand="block" (click)="start()">Start</ion-button>
+  } @else if (state() === 'running') {
+  <ion-button fill="outline" (click)="start()">Neustart</ion-button>
+  <div class="controls">
+    <ion-button (pointerdown)="move('up')" (pointerup)="stop()" (pointerleave)="stop()" (pointercancel)="stop()"
+      >Hoch</ion-button
+    >
+    <div class="middle">
+      <ion-button (pointerdown)="move('left')" (pointerup)="stop()" (pointerleave)="stop()" (pointercancel)="stop()"
+        >Links</ion-button
+      >
+      <ion-button (pointerdown)="move('down')" (pointerup)="stop()" (pointerleave)="stop()" (pointercancel)="stop()"
+        >Runter</ion-button
+      >
+      <ion-button (pointerdown)="move('right')" (pointerup)="stop()" (pointerleave)="stop()" (pointercancel)="stop()"
+        >Rechts</ion-button
+      >
+    </div>
+  </div>
+  <p class="hint">Handy neigen oder die Buttons benutzen.</p>
+  } @else if (state() === 'won') {
+  <h2>Geschafft!</h2>
+  @if (isNewRecord()) {
+  <p><strong>Neuer Rekord!</strong></p>
+  }
+  <p>Deine Zeit: {{ formatTime(elapsed()) }}</p>
+  @if (nextLevel(); as next) {
+  <ion-button expand="block" [routerLink]="['/play', next.id]">Weiter →</ion-button>
+  }
+  <ion-button expand="block" fill="outline" routerLink="/tabs/leaderboard">Rangliste</ion-button>
+  <ion-button expand="block" fill="outline" routerLink="/tabs/levels">Home</ion-button>
+  <ion-button expand="block" fill="clear" (click)="start()">Nochmal</ion-button>
+  }
+</ion-content>

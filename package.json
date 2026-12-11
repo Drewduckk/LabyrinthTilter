@@ -1,22 +1,15 @@
 {
-  "name": "labyrinthTilter",
-  "version": "0.0.1",
-  "author": "Ionic Framework",
-  "homepage": "https://ionicframework.com/",
+  "name": "labyrinthtilter",
+  "version": "1.0.0",
+  "author": "Andras Fodor",
+  "description": "LabyrinthTilter - Neigungs-Labyrinth mit Ionic, Angular, Capacitor und Supabase (Modul 335)",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
-    "watch": "ng build --watch --configuration development",
-    "lint": "npm run eslint && npm run typecheck:e2e && npm run prettier -- --check",
-    "lint:fix": "npm run eslint -- --fix && npm run prettier -- --write",
-    "eslint": "ng lint --max-warnings 0",
-    "prettier": "prettier \"**/*.{ts,html}\"",
-    "typecheck:e2e": "tsc -p tsconfig.e2e.json",
-    "test": "npm run test:unit && npm run test:e2e",
-    "test:unit": "ng test --no-watch",
-    "test:unit:watch": "ng test --watch",
-    "test:e2e": "playwright test"
+    "lint": "ng lint --max-warnings 0 && prettier \"**/*.{ts,html}\" --check",
+    "lint:fix": "ng lint --max-warnings 0 --fix && prettier \"**/*.{ts,html}\" --write",
+    "test": "ng test --no-watch"
   },
   "private": true,
   "dependencies": {
@@ -26,12 +19,20 @@
     "@angular/forms": "22.3.0",
     "@angular/platform-browser": "22.3.0",
     "@angular/router": "22.3.0",
+    "@capacitor/android": "9.0.0",
     "@capacitor/app": "9.0.2",
     "@capacitor/core": "9.0.0",
+    "@capacitor/geolocation": "^9.0.0",
     "@capacitor/haptics": "9.0.0",
     "@capacitor/keyboard": "9.0.0",
+    "@capacitor/local-notifications": "^9.0.0",
+    "@capacitor/motion": "^9.0.2",
+    "@capacitor/network": "^9.0.2",
+    "@capacitor/preferences": "^9.0.2",
+    "@capacitor/splash-screen": "^9.0.2",
     "@capacitor/status-bar": "9.0.2",
     "@ionic/angular": "^9.0.0",
+    "@supabase/supabase-js": "^2.120.0",
     "ionicons": "^8.1.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
@@ -41,12 +42,11 @@
     "@angular/cli": "22.3.0",
     "@angular/compiler-cli": "22.3.0",
     "@angular/language-service": "22.3.0",
+    "@capacitor/assets": "^4.0.0",
     "@capacitor/cli": "9.0.0",
     "@ionic/angular-toolkit": "^13.0.0",
     "@ionic/eslint-config": "^0.5.0",
     "@ionic/prettier-config": "^4.0.0",
-    "@playwright/test": "^1.64.1",
-    "@types/node": "^26.6.6",
     "angular-eslint": "22.6.0",
     "eslint": "^10.10.0",
     "jsdom": "^31.0.0",
@@ -55,6 +55,5 @@
     "typescript-eslint": "^8.61.0",
     "vitest": "^5.1.0"
   },
-  "prettier": "@ionic/prettier-config",
-  "description": "An Ionic project"
+  "prettier": "@ionic/prettier-config"
 }

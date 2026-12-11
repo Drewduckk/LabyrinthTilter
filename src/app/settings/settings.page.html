@@ -1,0 +1,52 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Einstellungen</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-list>
+    <ion-item>
+      <ion-input
+        label="Spielername"
+        label-placement="stacked"
+        placeholder="Spieler"
+        [value]="playerName()"
+        (ionBlur)="setPlayerName($event)"
+      ></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label>Dunkler Modus</ion-label>
+      <ion-toggle slot="end" [checked]="darkMode()" (ionChange)="setDarkMode($event)"></ion-toggle>
+    </ion-item>
+    <ion-item>
+      <ion-label>Vibration beim Ziel</ion-label>
+      <ion-toggle slot="end" [checked]="vibrationEnabled()" (ionChange)="setVibration($event)"></ion-toggle>
+    </ion-item>
+    <ion-item>
+      <ion-label>
+        Tägliche Erinnerung
+        <p>Jeden Tag um 18:00 Uhr</p>
+      </ion-label>
+      <ion-toggle slot="end" [checked]="reminderEnabled()" (ionChange)="setReminder($event)"></ion-toggle>
+    </ion-item>
+  </ion-list>
+
+  <ion-list>
+    <ion-list-header>Gerät</ion-list-header>
+    <ion-item>
+      <ion-label>Verbindung</ion-label>
+      <ion-note slot="end">{{ connection() }}</ion-note>
+    </ion-item>
+    <ion-item button (click)="showLocation()">
+      <ion-label>Standort anzeigen</ion-label>
+      <ion-note slot="end">{{ location() }}</ion-note>
+    </ion-item>
+  </ion-list>
+
+  <ion-button id="reset-scores" expand="block" color="danger" fill="outline">Zeiten zurücksetzen</ion-button>
+  <ion-alert trigger="reset-scores" header="Alle Zeiten löschen?" [buttons]="resetButtons"></ion-alert>
+  @if (message()) {
+  <p>{{ message() }}</p>
+  }
+</ion-content>
